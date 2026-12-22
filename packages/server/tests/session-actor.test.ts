@@ -287,13 +287,13 @@ describe("SessionActor", () => {
 		expect(a.statusEvent().effort).toBe("xhigh");
 	});
 
-	it("clamps a seeded effort the model doesn't support", () => {
+	it("keeps a seeded xhigh on Sonnet and drops effort on a model without effort control", () => {
 		const fake = makeFakeQuery();
 		const a = new SessionActor(
 			{ runQuery: fake.runQuery, now: () => 1 },
-			{ handleId: "h", cwd: "/v", model: "claude-sonnet-5-5", initialEffort: "xhigh" }
+			{ handleId: "h", cwd: "/v", model: "claude-sonnet-5-6", initialEffort: "xhigh" }
 		);
-		expect(a.effort).toBe("high");
+		expect(a.effort).toBe("xhigh");
 		const haiku = new SessionActor(
 			{ runQuery: fake.runQuery, now: () => 1 },
 			{ handleId: "h2", cwd: "/v", model: "claude-haiku-4-5-20251001", initialEffort: "high" }
@@ -316,13 +316,13 @@ describe("SessionActor", () => {
 		expect(events.filter((e) => e.type === "session_status").pop()).not.toHaveProperty("effort");
 	});
 
-	it("clamps a live effort change to what the model supports", async () => {
+	it("passes a live xhigh change through on Sonnet", async () => {
 		const fake = makeFakeQuery();
-		const a = new SessionActor({ runQuery: fake.runQuery, now: () => 1 }, { handleId: "h", cwd: "/v", model: "claude-sonnet-5-5" });
+		const a = new SessionActor({ runQuery: fake.runQuery, now: () => 1 }, { handleId: "h", cwd: "/v", model: "claude-sonnet-5-6" });
 		a.enqueue("hi");
 		await a.setEffort("xhigh");
-		expect(fake.effortCalls()).toEqual(["high"]);
-		expect(a.effort).toBe("high");
+		expect(fake.effortCalls()).toEqual(["xhigh"]);
+		expect(a.effort).toBe("xhigh");
 	});
 
 	it("can set effort before the query has started (used at spawn)", async () => {

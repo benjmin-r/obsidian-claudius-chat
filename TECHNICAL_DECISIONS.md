@@ -11,6 +11,33 @@ Each entry is ≤200 words (longer when a hard-won investigation is worth preser
 
 ---
 
+## TDL-20261222-001: Add Fable 5.2, Opus 5.6 and Sonnet 5.6; SDK 0.3.355; default to Sonnet 5.6
+
+**Date:** 2026-12-22
+**Status:** Implemented
+
+**Context:** `Query.supportedModels()` on SDK 0.3.353 listed Fable 5.2
+(`claude-fable-5-2`); 0.3.355, published the same morning, adds Opus 5.6
+(`claude-opus-5-6`) and Sonnet 5.6 (`claude-sonnet-5-6`). Issue #25.
+
+**Decision:** pin the SDK at 0.3.355 (the bundled Claude Code decides which
+models are accepted, see the 5.5 rollout). `MODEL_OPTIONS` lists Fable 5.2,
+Fable 5.1, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, Haiku 5.5: the latest
+generation plus the previous one, and Haiku. Opus 5 and Sonnet 5 are dropped
+(two generations back; stored ids still work, the picker label falls back to the
+raw id). Both defaults move to Sonnet 5.6 (plugin `DEFAULT_SETTINGS`, server
+`DEFAULT_MODEL`). The effort table keys on family, so no table change.
+
+**Effort:** `supportedModels()` on 0.3.355 reports all five levels, `xhigh`
+included, for Sonnet 5.5 and 5.6. TDL-20260930-001 had excluded `xhigh` for Sonnet,
+based on that call at the time (the alias list then lacked it); so the table now
+gives Sonnet every level, like Opus, Fable and Haiku 5.5. Checked live on SDK
+0.3.355: a Sonnet 5.6 session started and changed live with `xhigh` keeps the
+level and completes its turns. Opus 4.6 (an SDK overflow model, not in the picker)
+is the one model reported without `xhigh`, so the table keeps that case and
+`clampEffort`'s "nearest lower level" path stays live. Supersedes the Sonnet part
+of TDL-20260930-001.
+
 ## TDL-20261118-001: Start-up orphan sweep only kills subprocesses of its own vault
 
 **Date:** 2026-11-18
@@ -225,7 +252,7 @@ falls back to the model default. Haiku silently ignores it.
 and needs a live query.
 
 **Decision:** a static table keyed on model family in `protocol/src/effort.ts`
-(opus: low–max incl. xhigh; sonnet: no xhigh; haiku: none) with `clampEffort()`
+(opus: low–max incl. xhigh; sonnet: no xhigh, since TDL-20261222-001 it has xhigh; haiku: none) with `clampEffort()`
 (unsupported → nearest lower level). Both server and plugin clamp. The picker is
 a section appended to the model menu (hidden when the model has no levels); it
 targets the open session (`set_effort`, live) or the next new session. Effort

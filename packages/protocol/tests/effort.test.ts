@@ -6,11 +6,17 @@ describe("supportedEffortLevels", () => {
 		expect(supportedEffortLevels("claude-opus-5")).toEqual(["low", "medium", "high", "xhigh", "max"]);
 	});
 
-	it("gives Sonnet everything but xhigh", () => {
-		expect(supportedEffortLevels("claude-sonnet-5-5")).toEqual(["low", "medium", "high", "max"]);
+	it("gives Opus 4.6 everything but xhigh", () => {
+		expect(supportedEffortLevels("claude-opus-4-6")).toEqual(["low", "medium", "high", "max"]);
 	});
 
-	it("gives Fable 5.1 and Haiku 5.5 every level", () => {
+	it("gives Sonnet every level", () => {
+		expect(supportedEffortLevels("claude-sonnet-5-5")).toEqual(["low", "medium", "high", "xhigh", "max"]);
+		expect(supportedEffortLevels("claude-sonnet-5-6")).toEqual(["low", "medium", "high", "xhigh", "max"]);
+	});
+
+	it("gives Fable 5.1, Fable 5.2 and Haiku 5.5 every level", () => {
+		expect(supportedEffortLevels("claude-fable-5-2")).toEqual(["low", "medium", "high", "xhigh", "max"]);
 		expect(supportedEffortLevels("claude-fable-5-1")).toEqual(["low", "medium", "high", "xhigh", "max"]);
 		expect(supportedEffortLevels("claude-haiku-5-5")).toEqual(["low", "medium", "high", "xhigh", "max"]);
 	});
@@ -34,7 +40,11 @@ describe("clampEffort", () => {
 	});
 
 	it("drops an unsupported level to the highest supported one below it", () => {
-		expect(clampEffort("claude-sonnet-5-5", "xhigh")).toBe("high");
+		expect(clampEffort("claude-opus-4-6", "xhigh")).toBe("high");
+	});
+
+	it("passes xhigh through on Sonnet", () => {
+		expect(clampEffort("claude-sonnet-5-6", "xhigh")).toBe("xhigh");
 	});
 
 	it("keeps 'model default' (undefined) as undefined", () => {
