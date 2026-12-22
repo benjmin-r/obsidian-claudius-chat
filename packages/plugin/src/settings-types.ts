@@ -47,7 +47,7 @@ export interface ClaudiusChatSettings {
 export const DEFAULT_SETTINGS: ClaudiusChatSettings = {
 	serverUrl: "ws://your-host.your-tailnet.ts.net:8765",
 	token: "",
-	defaultModel: "claude-sonnet-5-5",
+	defaultModel: "claude-sonnet-5-6",
 	defaultEffort: "default",
 	defaultPermissionMode: "default",
 	autoReconnect: true,
@@ -60,12 +60,13 @@ export const DEFAULT_SETTINGS: ClaudiusChatSettings = {
 
 /** Models offered in the new-session dropdown. */
 export const MODEL_OPTIONS: Record<string, string> = {
+	"claude-fable-5-2": "Fable 5.2",
 	"claude-fable-5-1": "Fable 5.1",
+	"claude-opus-5-6": "Opus 5.6",
 	"claude-opus-5-5": "Opus 5.5",
+	"claude-sonnet-5-6": "Sonnet 5.6",
 	"claude-sonnet-5-5": "Sonnet 5.5",
 	"claude-haiku-5-5": "Haiku 5.5",
-	"claude-opus-5": "Opus 5",
-	"claude-sonnet-5": "Sonnet 5",
 };
 
 /** Display names for reasoning levels (sentence case). */

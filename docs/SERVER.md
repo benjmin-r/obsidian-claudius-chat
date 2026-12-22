@@ -34,7 +34,7 @@ chmod 600 ~/.config/occ-server.env
 | `OCC_HOST` | yes | | The host's Tailscale IP (`tailscale ip -4`). The server refuses `0.0.0.0` and `::`. |
 | `OCC_VAULT_CWD` | no | `/home/USER/vaults/VAULT` | Absolute path of the vault copy. **Set this**; the default is a placeholder. |
 | `OCC_PORT` | no | `8765` | Port to listen on. |
-| `OCC_MODEL` | no | `claude-sonnet-5-5` | Model for new sessions when the plugin doesn't pick one. |
+| `OCC_MODEL` | no | `claude-sonnet-5-6` | Model for new sessions when the plugin doesn't pick one. |
 | `OCC_MAX_LIVE_SESSIONS` | no | `6` | Max concurrent live sessions. Each is a separate `claude` subprocess of roughly 165 MB. |
 | `OCC_BUFFER_LIMIT` | no | `2000` | Events kept per session for replay after a reconnect. |
 
