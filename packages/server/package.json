@@ -1,6 +1,6 @@
 {
 	"name": "@occ/server",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Claude Agent SDK service: server-owned long-lived sessions relayed to the Obsidian plugin over a token-authenticated WebSocket.",
 	"main": "dist/index.js",
 	"scripts": {
@@ -11,7 +11,7 @@
 	},
 	"dependencies": {
 		"@anthropic-ai/claude-agent-sdk": "0.3.355",
-		"@occ/protocol": "0.1.1",
+		"@occ/protocol": "0.1.2",
 		"ws": "^8.23.0"
 	},
 	"devDependencies": {
